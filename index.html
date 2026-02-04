@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Pour Sarah 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+font-family: 'Arial', sans-serif;
+background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://i.ibb.co/5XsDjyPt/IMG-4113.jpg');
+background-size: cover;
+background-position: center;
+background-attachment: fixed;
+height: 100vh;
+display: flex;
+justify-content: center;
+align-items: center;
+margin: 0;
+overflow: hidden;
+}
+
+.card {
+background: rgba(255, 255, 255, 0.85);
+padding: 30px 25px;
+border-radius: 25px;
+text-align: center;
+box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+width: 85%;
+max-width: 320px;
+backdrop-filter: blur(8px);
+border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+h1 {
+color: #ff4d6d;
+margin-bottom: 10px;
+font-size: 24px;
+}
+
+p {
+color: #333;
+margin-bottom: 25px;
+font-size: 16px;
+line-height: 1.4;
+}
+
+.buttons {
+position: relative;
+height: 180px; /* Un peu plus grand pour le jeu */
+}
+
+button {
+padding: 12px 28px;
+font-size: 16px;
+border: none;
+border-radius: 30px;
+cursor: pointer;
+position: absolute;
+transition: all 0.15s ease-out;
+font-weight: bold;
+}
+
+#yes {
+background-color: #ff4d6d;
+color: white;
+left: 50%;
+transform: translateX(-50%);
+top: 0;
+z-index: 10;
+box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+}
+
+#no {
+background-color: #f0f0f0;
+color: #666;
+bottom: 0;
+left: 50%;
+transform: translateX(-50%);
+white-space: nowrap;
+}
+
+@keyframes shake {
+0% { transform: translate(-50%, 0); }
+25% { transform: translate(-45%, 5px); }
+50% { transform: translate(-55%, -5px); }
+75% { transform: translate(-48%, 5px); }
+100% { transform: translate(-50%, 0); }
+}
+
+.shake { animation: shake 0.3s; }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+<h1>Mon bi 💖</h1>
+<p>Veux-tu être ma Valentine cette année ?</p>
+
+<div class="buttons">
+<button id="yes">Oui 😍</button>
+<button id="no">Non 🙄</button>
+</div>
+</div>
+
+<audio id="loveSound">
+<source src="https://assets.mixkit.co/sfx/preview/mixkit-melodic-bonus-collect-1938.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const sound = document.getElementById("loveSound");
+
+let yesScale = 1;
+let noScale = 1;
+
+function moveYes() {
+// Le bouton OUI rétrécit et se sauve
+yesScale -= 0.1;
+if (yesScale < 0.3) yesScale = 0.3;
+
+const x = Math.random() * 160 - 80;
+const y = Math.random() * 100;
+yesBtn.style.transform = `translate(${x}px, ${y}px) scale(${yesScale})`;
+
+// Le bouton NON devient énorme et envahissant !
+noScale += 0.15;
+noBtn.style.transform = `translateX(-50%) scale(${noScale})`;
+noBtn.textContent = "T'ES SÛRE ?? 😱";
+}
+
+// Le jeu commence quand elle survole ou touche le OUI
+yesBtn.addEventListener("mouseover", moveYes);
+yesBtn.addEventListener("touchstart", (e) => {
+if (yesScale > 0.4) {
+e.preventDefault();
+moveYes();
+}
+});
+
+// Le clic final (quand elle réussit enfin à l'attraper)
+yesBtn.addEventListener("click", () => {
+try { sound.play(); } catch(e) {}
+document.body.innerHTML = `
+<div style="display:flex; justify-content:center; align-items:center; height:100vh; text-align:center; padding:20px; color:white;">
+<div style="background:rgba(0,0,0,0.7); padding:40px 20px; border-radius:30px; backdrop-filter:blur(10px); border:2px solid #ff4d6d; width:90%; max-width:400px;">
+<h1 style="color:#ff4d6d; font-size:35px;">💖 YEAHH 😎😃</h1>
+<p style="font-size:20px; line-height:1.6; color:white;">
+T'as réussi à l'attraper ! 😂<br><br>
+Merci de me choisir ❤️<br><br>
+Je te promets une Saint-Valentin simple, cute, collée et torride 😏
+</p>
+<p style="margin-top:30px; font-size:22px; font-weight:bold; color:#ff4d6d;">— Bryan 💘</p>
+</div>
+</div>
+`;
+});
+
+// Si elle clique sur non par dépit
+noBtn.addEventListener("click", () => {
+alert("Ben non, le gros bouton marche pas non plus ! Essaye d'attraper le petit Oui 😂");
+});
+</script>
+
+</body>
+</html>
